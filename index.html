@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>For You ❤️</title>
+
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background-color: pink;
+      background-image: repeating-linear-gradient(
+        45deg,
+        transparent,
+        transparent 20px,
+        rgba(255, 255, 255, 0.4) 20px,
+        rgba(255, 255, 255, 0.4) 40px
+      );
+      font-family: Arial, sans-serif;
+      overflow: hidden;
+    }
+
+    .heart-bg::before {
+      content: "❤️ 💕 💖 💗 💓 💞";
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      font-size: 40px;
+      opacity: 0.2;
+      line-height: 80px;
+      text-align: center;
+      pointer-events: none;
+    }
+
+    .box {
+      position: relative;
+      background: white;
+      padding: 40px 50px;
+      border-radius: 20px;
+      text-align: center;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+      z-index: 10;
+    }
+
+    button {
+      font-size: 22px;
+      padding: 12px 25px;
+      border: none;
+      border-radius: 30px;
+      background-color: #e60073;
+      color: white;
+      cursor: pointer;
+    }
+
+    h1 {
+      display: none;
+      color: #e60073;
+      font-size: 38px;
+      margin: 0;
+    }
+
+    /* floating hearts */
+    .heart {
+      position: absolute;
+      font-size: 24px;
+      animation: float 4s linear forwards;
+    }
+
+    @keyframes float {
+      0% {
+        transform: translateY(0);
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(-600px);
+        opacity: 0;
+      }
+    }
+  </style>
+
+</head>
+<body>
+
+  <div class="heart-bg"></div>
+
+  <div class="box">
+    <button style="font-family:fantasy;" onclick="showLove()">Press me 💕</button>
+    <h1 style="font-family:cursive;" id="loveText">Thaw Thaw, you are my everything.</h1>
+  </div>
+
+  <script>
+    function showLove() {
+      document.querySelector("button").style.display = "none";
+      document.getElementById("loveText").style.display = "block";
+
+      for (let i = 0; i < 30; i++) {
+        let heart = document.createElement("div");
+        heart.className = "heart";
+        heart.innerText = "❤️";
+        heart.style.left = Math.random() * window.innerWidth + "px";
+        heart.style.top = window.innerHeight + "px";
+        heart.style.fontSize = (20 + Math.random() * 30) + "px";
+        document.body.appendChild(heart);
+
+        setTimeout(() => {
+          heart.remove();
+        }, 4000);
+      }
+    }
+  </script>
+
+</body>
+</html>
